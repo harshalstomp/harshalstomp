@@ -6,319 +6,654 @@ My work starts with figuring out how a process actually runs and goes all the wa
 
 [Find me on LinkedIn](https://www.linkedin.com/in/harshalpatel14/)
 
-## Delivery Maze
+## Ghost in the Grid
 
-Start at A1, pick up the packet at C3, and deliver it to D1. Avoid the glitch at C2. Can you do it in seven moves?
+Ghost past the mailroom bot, grab the packet at B2, and get it to the dock at D1.
 
 <details>
-<summary>Play the maze</summary>
+<summary>👻 Play Ghost in the Grid</summary>
 
-`@ you  ·  # wall  ·  X glitch  ·  P packet  ·  D dock`
+Tap a neighboring tile to move, or tap Wait to stay put. The bot moves one tile with every turn. ⚠️ marks where it’s headed. You get caught if you land there or swap tiles with the bot.
 
-<a name="mailroom-a1-empty"></a>
+👻 You · 🤖 Bot · ⚠️ Bot’s next tile · 📦 Packet · 📡 Dock · ⬛ Wall
 
-**Dispatch · A1** · Cargo: Empty
+<a name="ghost-a2-p1-empty"></a>
 
-```text
-  A B C D
-1 @ . . D
-2 . # X .
-3 . . P .
-```
+**A2 · Hands empty** · Patrol C2 → B2
 
-[↓ South](#mailroom-a2-empty) · [→ East](#mailroom-b1-empty)
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [↑ A1](#ghost-a1-p2-empty) | ▫️ | ⬛ | 📡 |
+| 2 | 👻 | ⚠️ [→ B2](#ghost-caught) | 🤖 | ▫️ |
+| 3 | ⬛ | ▫️ | ▫️ | ▫️ |
 
----
-
-<a name="mailroom-b1-empty"></a>
-
-**Sorting Desk · B1** · Cargo: Empty
-
-```text
-  A B C D
-1 S @ . D
-2 . # X .
-3 . . P .
-```
-
-[← West](#mailroom-a1-empty) · [→ East](#mailroom-c1-empty)
+**[⏳ Wait](#ghost-a2-p2-empty)** · Fast delivery: 5 turns · Replay challenge: deliver without waiting
 
 ---
 
-<a name="mailroom-c1-empty"></a>
+<a name="ghost-a1-p2-empty"></a>
 
-**Conveyor · C1** · Cargo: Empty
+**A1 · Hands empty** · Patrol B2 → B3
 
-```text
-  A B C D
-1 S . @ D
-2 . # X .
-3 . . P .
-```
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | 👻 | ▫️ [→ B1](#ghost-b1-p3-empty) | ⬛ | 📡 |
+| 2 | ▫️ [↓ A2](#ghost-a2-p3-empty) | 🤖 | ▫️ | ▫️ |
+| 3 | ⬛ | ⚠️ | ▫️ | ▫️ |
 
-[← West](#mailroom-b1-empty) · [↓ South](#mailroom-glitch) · [→ East](#mailroom-d1-empty)
-
----
-
-<a name="mailroom-d1-empty"></a>
-
-**Delivery Dock · D1** · Cargo: Empty
-
-```text
-  A B C D
-1 S . . @
-2 . # X .
-3 . . P .
-```
-
-The dock is ready. The packet is still in the locker.
-
-[← West](#mailroom-c1-empty) · [↓ South](#mailroom-d2-empty)
+**[⏳ Wait](#ghost-a1-p3-empty)**
 
 ---
 
-<a name="mailroom-a2-empty"></a>
+<a name="ghost-a2-p2-empty"></a>
 
-**Service Hall · A2** · Cargo: Empty
+**A2 · Hands empty** · Patrol B2 → B3
 
-```text
-  A B C D
-1 S . . D
-2 @ # X .
-3 . . P .
-```
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [↑ A1](#ghost-a1-p3-empty) | ▫️ | ⬛ | 📡 |
+| 2 | 👻 | 🤖 [→ B2](#ghost-b2-p3-loaded) | ▫️ | ▫️ |
+| 3 | ⬛ | ⚠️ | ▫️ | ▫️ |
 
-[↑ North](#mailroom-a1-empty) · [↓ South](#mailroom-a3-empty)
-
----
-
-<a name="mailroom-d2-empty"></a>
-
-**Dock Corridor · D2** · Cargo: Empty
-
-```text
-  A B C D
-1 S . . D
-2 . # X @
-3 . . P .
-```
-
-[↑ North](#mailroom-d1-empty) · [← West](#mailroom-glitch) · [↓ South](#mailroom-d3-empty)
+**[⏳ Wait](#ghost-a2-p3-empty)**
 
 ---
 
-<a name="mailroom-a3-empty"></a>
+<a name="ghost-b1-p3-empty"></a>
 
-**Returns · A3** · Cargo: Empty
+**B1 · Hands empty** · Patrol B3 → C3
 
-```text
-  A B C D
-1 S . . D
-2 . # X .
-3 @ . P .
-```
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [← A1](#ghost-a1-p4-empty) | 👻 | ⬛ | 📡 |
+| 2 | ▫️ | 📦 [↓ B2](#ghost-b2-p4-loaded) | ▫️ | ▫️ |
+| 3 | ⬛ | 🤖 | ⚠️ | ▫️ |
 
-[↑ North](#mailroom-a2-empty) · [→ East](#mailroom-b3-empty)
-
----
-
-<a name="mailroom-b3-empty"></a>
-
-**Transfer Bench · B3** · Cargo: Empty
-
-```text
-  A B C D
-1 S . . D
-2 . # X .
-3 . @ P .
-```
-
-[← West](#mailroom-a3-empty) · [→ East](#mailroom-c3-loaded)
+**[⏳ Wait](#ghost-b1-p4-empty)**
 
 ---
 
-<a name="mailroom-d3-empty"></a>
+<a name="ghost-a2-p3-empty"></a>
 
-**Loading Ramp · D3** · Cargo: Empty
+**A2 · Hands empty** · Patrol B3 → C3
 
-```text
-  A B C D
-1 S . . D
-2 . # X .
-3 . . P @
-```
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [↑ A1](#ghost-a1-p4-empty) | ▫️ | ⬛ | 📡 |
+| 2 | 👻 | 📦 [→ B2](#ghost-b2-p4-loaded) | ▫️ | ▫️ |
+| 3 | ⬛ | 🤖 | ⚠️ | ▫️ |
 
-[↑ North](#mailroom-d2-empty) · [← West](#mailroom-c3-loaded)
-
----
-
-<a name="mailroom-a1-loaded"></a>
-
-**Dispatch · A1** · Cargo: Carrying a packet
-
-```text
-  A B C D
-1 @ . . D
-2 . # X .
-3 . . . .
-```
-
-[↓ South](#mailroom-a2-loaded) · [→ East](#mailroom-b1-loaded)
+**[⏳ Wait](#ghost-a2-p4-empty)**
 
 ---
 
-<a name="mailroom-b1-loaded"></a>
+<a name="ghost-a1-p3-empty"></a>
 
-**Sorting Desk · B1** · Cargo: Carrying a packet
+**A1 · Hands empty** · Patrol B3 → C3
 
-```text
-  A B C D
-1 S @ . D
-2 . # X .
-3 . . . .
-```
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | 👻 | ▫️ [→ B1](#ghost-b1-p4-empty) | ⬛ | 📡 |
+| 2 | ▫️ [↓ A2](#ghost-a2-p4-empty) | 📦 | ▫️ | ▫️ |
+| 3 | ⬛ | 🤖 | ⚠️ | ▫️ |
 
-[← West](#mailroom-a1-loaded) · [→ East](#mailroom-c1-loaded)
-
----
-
-<a name="mailroom-c1-loaded"></a>
-
-**Conveyor · C1** · Cargo: Carrying a packet
-
-```text
-  A B C D
-1 S . @ D
-2 . # X .
-3 . . . .
-```
-
-[← West](#mailroom-b1-loaded) · [↓ South](#mailroom-glitch) · [→ East](#mailroom-d1-loaded)
+**[⏳ Wait](#ghost-a1-p4-empty)**
 
 ---
 
-<a name="mailroom-d1-loaded"></a>
+<a name="ghost-b2-p3-loaded"></a>
 
-**Delivered!** · Cargo: Delivered
+**B2 · Packet secured** · Patrol B3 → C3
 
-```text
-  A B C D
-1 S . . @
-2 . # X .
-3 . . . .
-```
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ [↑ B1](#ghost-b1-p4-loaded) | ⬛ | 📡 |
+| 2 | ▫️ [← A2](#ghost-a2-p4-loaded) | 👻 | ▫️ [→ C2](#ghost-c2-p4-loaded) | ▫️ |
+| 3 | ⬛ | 🤖 [↓ B3](#ghost-b3-p4-loaded) | ⚠️ | ▫️ |
 
-Packet delivered. Monday can officially start.
+**[⏳ Wait](#ghost-b2-p4-loaded)**
 
-[↺ Play again](#mailroom-a1-empty)
-
----
-
-<a name="mailroom-a2-loaded"></a>
-
-**Service Hall · A2** · Cargo: Carrying a packet
-
-```text
-  A B C D
-1 S . . D
-2 @ # X .
-3 . . . .
-```
-
-[↑ North](#mailroom-a1-loaded) · [↓ South](#mailroom-a3-loaded)
+Packet secured. Head for D1.
 
 ---
 
-<a name="mailroom-d2-loaded"></a>
+<a name="ghost-b2-p4-loaded"></a>
 
-**Dock Corridor · D2** · Cargo: Carrying a packet
+**B2 · Packet secured** · Patrol C3 → C2
 
-```text
-  A B C D
-1 S . . D
-2 . # X @
-3 . . . .
-```
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ [↑ B1](#ghost-b1-p1-loaded) | ⬛ | 📡 |
+| 2 | ▫️ [← A2](#ghost-a2-p1-loaded) | 👻 | ⚠️ [→ C2](#ghost-caught) | ▫️ |
+| 3 | ⬛ | ▫️ [↓ B3](#ghost-b3-p1-loaded) | 🤖 | ▫️ |
 
-[↑ North](#mailroom-d1-loaded) · [← West](#mailroom-glitch) · [↓ South](#mailroom-d3-loaded)
+**[⏳ Wait](#ghost-b2-p1-loaded)**
 
----
-
-<a name="mailroom-a3-loaded"></a>
-
-**Returns · A3** · Cargo: Carrying a packet
-
-```text
-  A B C D
-1 S . . D
-2 . # X .
-3 @ . . .
-```
-
-[↑ North](#mailroom-a2-loaded) · [→ East](#mailroom-b3-loaded)
+Packet secured. Head for D1.
 
 ---
 
-<a name="mailroom-b3-loaded"></a>
+<a name="ghost-a1-p4-empty"></a>
 
-**Transfer Bench · B3** · Cargo: Carrying a packet
+**A1 · Hands empty** · Patrol C3 → C2
 
-```text
-  A B C D
-1 S . . D
-2 . # X .
-3 . @ . .
-```
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | 👻 | ▫️ [→ B1](#ghost-b1-p1-empty) | ⬛ | 📡 |
+| 2 | ▫️ [↓ A2](#ghost-a2-p1-empty) | 📦 | ⚠️ | ▫️ |
+| 3 | ⬛ | ▫️ | 🤖 | ▫️ |
 
-[← West](#mailroom-a3-loaded) · [→ East](#mailroom-c3-loaded)
-
----
-
-<a name="mailroom-c3-loaded"></a>
-
-**Packet Locker · C3** · Cargo: Carrying a packet
-
-```text
-  A B C D
-1 S . . D
-2 . # X .
-3 . . @ .
-```
-
-Packet picked up. Take it to the dock.
-
-[↑ North](#mailroom-glitch) · [← West](#mailroom-b3-loaded) · [→ East](#mailroom-d3-loaded)
+**[⏳ Wait](#ghost-a1-p1-empty)**
 
 ---
 
-<a name="mailroom-d3-loaded"></a>
+<a name="ghost-b1-p4-empty"></a>
 
-**Loading Ramp · D3** · Cargo: Carrying a packet
+**B1 · Hands empty** · Patrol C3 → C2
 
-```text
-  A B C D
-1 S . . D
-2 . # X .
-3 . . . @
-```
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [← A1](#ghost-a1-p1-empty) | 👻 | ⬛ | 📡 |
+| 2 | ▫️ | 📦 [↓ B2](#ghost-b2-p1-loaded) | ⚠️ | ▫️ |
+| 3 | ⬛ | ▫️ | 🤖 | ▫️ |
 
-[↑ North](#mailroom-d2-loaded) · [← West](#mailroom-c3-loaded)
+**[⏳ Wait](#ghost-b1-p1-empty)**
 
 ---
 
-<a name="mailroom-glitch"></a>
+<a name="ghost-a2-p4-empty"></a>
 
-**Glitched!** · Cargo: Empty
+**A2 · Hands empty** · Patrol C3 → C2
 
-```text
-  A B C D
-1 S . . D
-2 . # @ .
-3 . . P .
-```
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [↑ A1](#ghost-a1-p1-empty) | ▫️ | ⬛ | 📡 |
+| 2 | 👻 | 📦 [→ B2](#ghost-b2-p1-loaded) | ⚠️ | ▫️ |
+| 3 | ⬛ | ▫️ | 🤖 | ▫️ |
 
-The glitch ended this run. Head back to dispatch for a fresh packet.
+**[⏳ Wait](#ghost-a2-p1-empty)**
 
-[↺ Back to dispatch](#mailroom-a1-empty)
+---
+
+<a name="ghost-b1-p4-loaded"></a>
+
+**B1 · Packet secured** · Patrol C3 → C2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [← A1](#ghost-a1-p1-loaded) | 👻 | ⬛ | 📡 |
+| 2 | ▫️ | ▫️ [↓ B2](#ghost-b2-p1-loaded) | ⚠️ | ▫️ |
+| 3 | ⬛ | ▫️ | 🤖 | ▫️ |
+
+**[⏳ Wait](#ghost-b1-p1-loaded)**
+
+---
+
+<a name="ghost-c2-p4-loaded"></a>
+
+**C2 · Packet secured** · Patrol C3 → C2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | ▫️ [← B2](#ghost-b2-p1-loaded) | 👻 | ▫️ [→ D2](#ghost-d2-p1-loaded) |
+| 3 | ⬛ | ▫️ | 🤖 [↓ C3](#ghost-caught) | ▫️ |
+
+**[⏳ Wait](#ghost-caught)**
+
+---
+
+<a name="ghost-b3-p4-loaded"></a>
+
+**B3 · Packet secured** · Patrol C3 → C2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | ▫️ [↑ B2](#ghost-b2-p1-loaded) | ⚠️ | ▫️ |
+| 3 | ⬛ | 👻 | 🤖 [→ C3](#ghost-c3-p1-loaded) | ▫️ |
+
+**[⏳ Wait](#ghost-b3-p1-loaded)**
+
+---
+
+<a name="ghost-a2-p4-loaded"></a>
+
+**A2 · Packet secured** · Patrol C3 → C2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [↑ A1](#ghost-a1-p1-loaded) | ▫️ | ⬛ | 📡 |
+| 2 | 👻 | ▫️ [→ B2](#ghost-b2-p1-loaded) | ⚠️ | ▫️ |
+| 3 | ⬛ | ▫️ | 🤖 | ▫️ |
+
+**[⏳ Wait](#ghost-a2-p1-loaded)**
+
+---
+
+<a name="ghost-b1-p1-loaded"></a>
+
+**B1 · Packet secured** · Patrol C2 → B2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [← A1](#ghost-a1-p2-loaded) | 👻 | ⬛ | 📡 |
+| 2 | ▫️ | ⚠️ [↓ B2](#ghost-caught) | 🤖 | ▫️ |
+| 3 | ⬛ | ▫️ | ▫️ | ▫️ |
+
+**[⏳ Wait](#ghost-b1-p2-loaded)**
+
+---
+
+<a name="ghost-b3-p1-loaded"></a>
+
+**B3 · Packet secured** · Patrol C2 → B2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | ⚠️ [↑ B2](#ghost-caught) | 🤖 | ▫️ |
+| 3 | ⬛ | 👻 | ▫️ [→ C3](#ghost-c3-p2-loaded) | ▫️ |
+
+**[⏳ Wait](#ghost-b3-p2-loaded)**
+
+---
+
+<a name="ghost-a2-p1-loaded"></a>
+
+**A2 · Packet secured** · Patrol C2 → B2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [↑ A1](#ghost-a1-p2-loaded) | ▫️ | ⬛ | 📡 |
+| 2 | 👻 | ⚠️ [→ B2](#ghost-caught) | 🤖 | ▫️ |
+| 3 | ⬛ | ▫️ | ▫️ | ▫️ |
+
+**[⏳ Wait](#ghost-a2-p2-loaded)**
+
+---
+
+<a name="ghost-b2-p1-loaded"></a>
+
+**B2 · Packet secured** · Patrol C2 → B2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ [↑ B1](#ghost-b1-p2-loaded) | ⬛ | 📡 |
+| 2 | ▫️ [← A2](#ghost-a2-p2-loaded) | 👻 | 🤖 [→ C2](#ghost-caught) | ▫️ |
+| 3 | ⬛ | ▫️ [↓ B3](#ghost-b3-p2-loaded) | ▫️ | ▫️ |
+
+**[⏳ Wait](#ghost-caught)**
+
+Packet secured. Head for D1.
+
+---
+
+<a name="ghost-b1-p1-empty"></a>
+
+**B1 · Hands empty** · Patrol C2 → B2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [← A1](#ghost-a1-p2-empty) | 👻 | ⬛ | 📡 |
+| 2 | ▫️ | ⚠️ [↓ B2](#ghost-caught) | 🤖 | ▫️ |
+| 3 | ⬛ | ▫️ | ▫️ | ▫️ |
+
+**[⏳ Wait](#ghost-b1-p2-empty)**
+
+---
+
+<a name="ghost-a1-p1-empty"></a>
+
+**A1 · Hands empty** · Patrol C2 → B2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | 👻 | ▫️ [→ B1](#ghost-b1-p2-empty) | ⬛ | 📡 |
+| 2 | ▫️ [↓ A2](#ghost-a2-p2-empty) | ⚠️ | 🤖 | ▫️ |
+| 3 | ⬛ | ▫️ | ▫️ | ▫️ |
+
+**[⏳ Wait](#ghost-a1-p2-empty)**
+
+---
+
+<a name="ghost-a1-p1-loaded"></a>
+
+**A1 · Packet secured** · Patrol C2 → B2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | 👻 | ▫️ [→ B1](#ghost-b1-p2-loaded) | ⬛ | 📡 |
+| 2 | ▫️ [↓ A2](#ghost-a2-p2-loaded) | ⚠️ | 🤖 | ▫️ |
+| 3 | ⬛ | ▫️ | ▫️ | ▫️ |
+
+**[⏳ Wait](#ghost-a1-p2-loaded)**
+
+---
+
+<a name="ghost-d2-p1-loaded"></a>
+
+**D2 · Packet secured** · Patrol C2 → B2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 [↑ D1](#ghost-delivered) |
+| 2 | ▫️ | ⚠️ | 🤖 [← C2](#ghost-c2-p2-loaded) | 👻 |
+| 3 | ⬛ | ▫️ | ▫️ | ▫️ [↓ D3](#ghost-d3-p2-loaded) |
+
+**[⏳ Wait](#ghost-d2-p2-loaded)**
+
+---
+
+<a name="ghost-c3-p1-loaded"></a>
+
+**C3 · Packet secured** · Patrol C2 → B2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | ⚠️ | 🤖 [↑ C2](#ghost-c2-p2-loaded) | ▫️ |
+| 3 | ⬛ | ▫️ [← B3](#ghost-b3-p2-loaded) | 👻 | ▫️ [→ D3](#ghost-d3-p2-loaded) |
+
+**[⏳ Wait](#ghost-c3-p2-loaded)**
+
+---
+
+<a name="ghost-a1-p2-loaded"></a>
+
+**A1 · Packet secured** · Patrol B2 → B3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | 👻 | ▫️ [→ B1](#ghost-b1-p3-loaded) | ⬛ | 📡 |
+| 2 | ▫️ [↓ A2](#ghost-a2-p3-loaded) | 🤖 | ▫️ | ▫️ |
+| 3 | ⬛ | ⚠️ | ▫️ | ▫️ |
+
+**[⏳ Wait](#ghost-a1-p3-loaded)**
+
+---
+
+<a name="ghost-b1-p2-loaded"></a>
+
+**B1 · Packet secured** · Patrol B2 → B3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [← A1](#ghost-a1-p3-loaded) | 👻 | ⬛ | 📡 |
+| 2 | ▫️ | 🤖 [↓ B2](#ghost-b2-p3-loaded) | ▫️ | ▫️ |
+| 3 | ⬛ | ⚠️ | ▫️ | ▫️ |
+
+**[⏳ Wait](#ghost-b1-p3-loaded)**
+
+---
+
+<a name="ghost-c3-p2-loaded"></a>
+
+**C3 · Packet secured** · Patrol B2 → B3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | 🤖 | ▫️ [↑ C2](#ghost-c2-p3-loaded) | ▫️ |
+| 3 | ⬛ | ⚠️ [← B3](#ghost-caught) | 👻 | ▫️ [→ D3](#ghost-d3-p3-loaded) |
+
+**[⏳ Wait](#ghost-c3-p3-loaded)**
+
+---
+
+<a name="ghost-b3-p2-loaded"></a>
+
+**B3 · Packet secured** · Patrol B2 → B3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | 🤖 [↑ B2](#ghost-caught) | ▫️ | ▫️ |
+| 3 | ⬛ | 👻 | ▫️ [→ C3](#ghost-c3-p3-loaded) | ▫️ |
+
+**[⏳ Wait](#ghost-caught)**
+
+---
+
+<a name="ghost-a2-p2-loaded"></a>
+
+**A2 · Packet secured** · Patrol B2 → B3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [↑ A1](#ghost-a1-p3-loaded) | ▫️ | ⬛ | 📡 |
+| 2 | 👻 | 🤖 [→ B2](#ghost-b2-p3-loaded) | ▫️ | ▫️ |
+| 3 | ⬛ | ⚠️ | ▫️ | ▫️ |
+
+**[⏳ Wait](#ghost-a2-p3-loaded)**
+
+---
+
+<a name="ghost-b1-p2-empty"></a>
+
+**B1 · Hands empty** · Patrol B2 → B3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [← A1](#ghost-a1-p3-empty) | 👻 | ⬛ | 📡 |
+| 2 | ▫️ | 🤖 [↓ B2](#ghost-b2-p3-loaded) | ▫️ | ▫️ |
+| 3 | ⬛ | ⚠️ | ▫️ | ▫️ |
+
+**[⏳ Wait](#ghost-b1-p3-empty)**
+
+---
+
+<a name="ghost-d3-p2-loaded"></a>
+
+**D3 · Packet secured** · Patrol B2 → B3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | 🤖 | ▫️ | ▫️ [↑ D2](#ghost-d2-p3-loaded) |
+| 3 | ⬛ | ⚠️ | ▫️ [← C3](#ghost-c3-p3-loaded) | 👻 |
+
+**[⏳ Wait](#ghost-d3-p3-loaded)**
+
+---
+
+<a name="ghost-c2-p2-loaded"></a>
+
+**C2 · Packet secured** · Patrol B2 → B3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | 🤖 [← B2](#ghost-b2-p3-loaded) | 👻 | ▫️ [→ D2](#ghost-d2-p3-loaded) |
+| 3 | ⬛ | ⚠️ | ▫️ [↓ C3](#ghost-c3-p3-loaded) | ▫️ |
+
+**[⏳ Wait](#ghost-c2-p3-loaded)**
+
+---
+
+<a name="ghost-d2-p2-loaded"></a>
+
+**D2 · Packet secured** · Patrol B2 → B3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 [↑ D1](#ghost-delivered) |
+| 2 | ▫️ | 🤖 | ▫️ [← C2](#ghost-c2-p3-loaded) | 👻 |
+| 3 | ⬛ | ⚠️ | ▫️ | ▫️ [↓ D3](#ghost-d3-p3-loaded) |
+
+**[⏳ Wait](#ghost-d2-p3-loaded)**
+
+---
+
+<a name="ghost-b1-p3-loaded"></a>
+
+**B1 · Packet secured** · Patrol B3 → C3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [← A1](#ghost-a1-p4-loaded) | 👻 | ⬛ | 📡 |
+| 2 | ▫️ | ▫️ [↓ B2](#ghost-b2-p4-loaded) | ▫️ | ▫️ |
+| 3 | ⬛ | 🤖 | ⚠️ | ▫️ |
+
+**[⏳ Wait](#ghost-b1-p4-loaded)**
+
+---
+
+<a name="ghost-a2-p3-loaded"></a>
+
+**A2 · Packet secured** · Patrol B3 → C3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ [↑ A1](#ghost-a1-p4-loaded) | ▫️ | ⬛ | 📡 |
+| 2 | 👻 | ▫️ [→ B2](#ghost-b2-p4-loaded) | ▫️ | ▫️ |
+| 3 | ⬛ | 🤖 | ⚠️ | ▫️ |
+
+**[⏳ Wait](#ghost-a2-p4-loaded)**
+
+---
+
+<a name="ghost-a1-p3-loaded"></a>
+
+**A1 · Packet secured** · Patrol B3 → C3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | 👻 | ▫️ [→ B1](#ghost-b1-p4-loaded) | ⬛ | 📡 |
+| 2 | ▫️ [↓ A2](#ghost-a2-p4-loaded) | ▫️ | ▫️ | ▫️ |
+| 3 | ⬛ | 🤖 | ⚠️ | ▫️ |
+
+**[⏳ Wait](#ghost-a1-p4-loaded)**
+
+---
+
+<a name="ghost-c2-p3-loaded"></a>
+
+**C2 · Packet secured** · Patrol B3 → C3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | ▫️ [← B2](#ghost-b2-p4-loaded) | 👻 | ▫️ [→ D2](#ghost-d2-p4-loaded) |
+| 3 | ⬛ | 🤖 | ⚠️ [↓ C3](#ghost-caught) | ▫️ |
+
+**[⏳ Wait](#ghost-c2-p4-loaded)**
+
+---
+
+<a name="ghost-d3-p3-loaded"></a>
+
+**D3 · Packet secured** · Patrol B3 → C3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | ▫️ | ▫️ | ▫️ [↑ D2](#ghost-d2-p4-loaded) |
+| 3 | ⬛ | 🤖 | ⚠️ [← C3](#ghost-caught) | 👻 |
+
+**[⏳ Wait](#ghost-d3-p4-loaded)**
+
+---
+
+<a name="ghost-c3-p3-loaded"></a>
+
+**C3 · Packet secured** · Patrol B3 → C3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | ▫️ | ▫️ [↑ C2](#ghost-c2-p4-loaded) | ▫️ |
+| 3 | ⬛ | 🤖 [← B3](#ghost-caught) | 👻 | ▫️ [→ D3](#ghost-d3-p4-loaded) |
+
+**[⏳ Wait](#ghost-caught)**
+
+---
+
+<a name="ghost-d2-p3-loaded"></a>
+
+**D2 · Packet secured** · Patrol B3 → C3
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 [↑ D1](#ghost-delivered) |
+| 2 | ▫️ | ▫️ | ▫️ [← C2](#ghost-c2-p4-loaded) | 👻 |
+| 3 | ⬛ | 🤖 | ⚠️ | ▫️ [↓ D3](#ghost-d3-p4-loaded) |
+
+**[⏳ Wait](#ghost-d2-p4-loaded)**
+
+---
+
+<a name="ghost-a1-p4-loaded"></a>
+
+**A1 · Packet secured** · Patrol C3 → C2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | 👻 | ▫️ [→ B1](#ghost-b1-p1-loaded) | ⬛ | 📡 |
+| 2 | ▫️ [↓ A2](#ghost-a2-p1-loaded) | ▫️ | ⚠️ | ▫️ |
+| 3 | ⬛ | ▫️ | 🤖 | ▫️ |
+
+**[⏳ Wait](#ghost-a1-p1-loaded)**
+
+---
+
+<a name="ghost-d2-p4-loaded"></a>
+
+**D2 · Packet secured** · Patrol C3 → C2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 [↑ D1](#ghost-delivered) |
+| 2 | ▫️ | ▫️ | ⚠️ [← C2](#ghost-caught) | 👻 |
+| 3 | ⬛ | ▫️ | 🤖 | ▫️ [↓ D3](#ghost-d3-p1-loaded) |
+
+**[⏳ Wait](#ghost-d2-p1-loaded)**
+
+---
+
+<a name="ghost-d3-p4-loaded"></a>
+
+**D3 · Packet secured** · Patrol C3 → C2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | ▫️ | ⚠️ | ▫️ [↑ D2](#ghost-d2-p1-loaded) |
+| 3 | ⬛ | ▫️ | 🤖 [← C3](#ghost-c3-p1-loaded) | 👻 |
+
+**[⏳ Wait](#ghost-d3-p1-loaded)**
+
+---
+
+<a name="ghost-d3-p1-loaded"></a>
+
+**D3 · Packet secured** · Patrol C2 → B2
+
+| | A | B | C | D |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | ▫️ | ▫️ | ⬛ | 📡 |
+| 2 | ▫️ | ⚠️ | 🤖 | ▫️ [↑ D2](#ghost-d2-p2-loaded) |
+| 3 | ⬛ | ▫️ | ▫️ [← C3](#ghost-c3-p2-loaded) | 👻 |
+
+**[⏳ Wait](#ghost-d3-p2-loaded)**
+
+---
+
+<a name="ghost-caught"></a>
+
+**👀 Spotted.** The bot caught you with one very suspicious parcel route.
+
+[↺ Play again](#ghost-a2-p1-empty)
+
+---
+
+<a name="ghost-delivered"></a>
+
+**📦 Delivered!** The bot would like the record to show it was just doing its job.
+
+Try the run again without using Wait.
+
+[↺ Play again](#ghost-a2-p1-empty)
 
 </details>
+
